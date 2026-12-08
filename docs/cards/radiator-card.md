@@ -35,7 +35,7 @@ With HACS this card is part of **HA Animated Appliance Cards**. By hand: copy `r
 
 The card finds most of the setup itself:
 - **Setpoint helper:** an `input_number` / `number` with radiator, olie, oil, heater or kachel in its name.
-- **Relay:** found by name, or by a word it shares with the helper, such as `victor`. Shelly / plug / relay names are preferred.
+- **Relay:** found by name, or by a word it shares with the helper, such as the room name (`olieradiator_slaapkamer` → `switch.shelly1_slaapkamer_switch`). Shelly / plug / relay names are preferred.
 - **Room temperature:** a temperature sensor in the relay's area.
 - **Power and energy:** sensors on the relay's own device.
 - **Automation:** one with radiator or olie in its name.
@@ -44,11 +44,11 @@ The card finds most of the setup itself:
 
 ```yaml
 type: custom:radiator-card
-name: Olieradiator Victor
-switch: switch.iot_esphome_shelly1_victor_switch
-setpoint: input_number.oil_radiator_victor
-temperature: sensor.iot_esphome_nspanel_victor_temperature
-automation: automation.slaapkamer_victor_olieradiator_op_19_degc
+name: Olieradiator
+switch: switch.shelly1_slaapkamer_switch
+setpoint: input_number.olieradiator_slaapkamer
+temperature: sensor.slaapkamer_temperature
+automation: automation.olieradiator_slaapkamer
 # after swapping to a Shelly 1PM:
 # power: sensor.<shelly>_power
 # energy: sensor.<shelly>_energy

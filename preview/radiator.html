@@ -20,12 +20,12 @@ body.light ha-card{border-color:#e3e5e8}
 <script>
 const S=(state,attributes={},last_changed)=>({state,attributes,last_changed:last_changed||new Date().toISOString()});
 const ago=(min)=>new Date(Date.now()-min*60000).toISOString();
-const SW="switch.iot_esphome_shelly1_victor_switch",SP="input_number.oil_radiator_victor",T="sensor.iot_esphome_nspanel_victor_temperature",AU="automation.slaapkamer_victor_olieradiator_op_19_degc",P="sensor.shelly1pm_victor_power",E="sensor.shelly1pm_victor_energy";
+const SW="switch.shelly1_slaapkamer_switch",SP="input_number.olieradiator_slaapkamer",T="sensor.slaapkamer_temperature",AU="automation.olieradiator_slaapkamer",P="sensor.shelly1pm_slaapkamer_power",E="sensor.shelly1pm_slaapkamer_energy";
 const states={
- [SW]:S("off",{friendly_name:"iot-esphome-shelly1-victor Switch"},ago(95)),
- [SP]:S("20.0",{min:10,max:30,step:0.1,mode:"box",friendly_name:"oil_radiator_victor"}),
+ [SW]:S("off",{friendly_name:"Shelly 1 slaapkamer"},ago(95)),
+ [SP]:S("20.0",{min:10,max:30,step:0.1,mode:"box",friendly_name:"Olieradiator slaapkamer"}),
  [T]:S("19.9",{unit_of_measurement:"°C",device_class:"temperature"}),
- [AU]:S("on",{friendly_name:"2 - Slaapkamer Victor - Olieradiator regeling"}),
+ [AU]:S("on",{friendly_name:"Slaapkamer - Olieradiator regeling"}),
  [P]:S("0",{unit_of_measurement:"W",device_class:"power"}),
  [E]:S("1.84",{unit_of_measurement:"kWh",device_class:"energy"}),
 };
@@ -60,7 +60,7 @@ function sim(k){
  if(k==="offline"){offline=!offline;set(SW,offline?"unavailable":"off");power();}
  push();
 }
-const base={name:"Olieradiator Victor",switch:SW,setpoint:SP,temperature:T,automation:AU};
+const base={name:"Olieradiator",switch:SW,setpoint:SP,temperature:T,automation:AU};
 const a=document.createElement("radiator-card");a.setConfig(base);document.getElementById("grid").appendChild(a);
 const b=document.createElement("radiator-card");b.setConfig({...base,name:"Olieradiator (Shelly 1PM)",power:P,energy:E});document.getElementById("grid").appendChild(b);
 push();

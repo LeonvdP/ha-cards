@@ -208,7 +208,7 @@ class RadiatorCard extends HTMLElement {
     return document.createElement("radiator-card-editor");
   }
 
-  // finds the setpoint helper by name, the relay by name (or by a word it shares with the helper, e.g. "victor"),
+  // finds the setpoint helper by name, the relay by name (or by a word it shares with the helper, e.g. the room name),
   // the room temperature in the relay's area, and power / energy on the relay's own device (Shelly 1PM)
   static getStubConfig(hass) {
     const st = hass?.states || {}, ids = Object.keys(st), ents = hass?.entities || {}, devs = hass?.devices || {};
