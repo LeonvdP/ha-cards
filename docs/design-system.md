@@ -49,6 +49,8 @@ All cards share one layout and one visual language. The CSS for it is **duplicat
 | Holiday | `#64b5f6` |
 | Waste containers (`gray` / `green` / `brown` / `blue` / `orange`) | `#7b858f` / `#3f9b4a` / `#8a5a3c` / `#2f7fd1` / `#f08a24` |
 | Pet flap modes (open / keep in / keep out / locked) | `#66bb6a` / `#ffb300` / `#42a5f5` / `#ef5350` |
+| Radiator buttons (auto / on / off) | `#26a69a` / `#ff7043` / `#78909c` |
+| Radiator status (heating / own thermostat off / residual heat / at temperature / standby) | `#ff7043` / `#ffb74d` / `#ffa726` / `#66bb6a` / `#26a69a` |
 
 - `color-mix(in srgb, …)` is used for tints; HA's frontend browsers support it.
 

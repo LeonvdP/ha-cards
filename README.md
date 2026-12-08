@@ -10,7 +10,8 @@ Animated, consistent Home Assistant dashboard cards for the appliances in your h
 | **Dishwasher** · [docs](docs/cards/dishwasher-card.md)<br>![dishwasher-card](https://raw.githubusercontent.com/LeonvdP/ha-cards/main/docs/images/dishwasher.gif) | **Washing machine** · [docs](docs/cards/washer-card.md)<br>![washer-card](https://raw.githubusercontent.com/LeonvdP/ha-cards/main/docs/images/washer.gif) |
 | **Dryer** · [docs](docs/cards/dryer-card.md)<br>![dryer-card](https://raw.githubusercontent.com/LeonvdP/ha-cards/main/docs/images/dryer.gif) | **Extractor hood** · [docs](docs/cards/hood-card.md)<br>![hood-card](https://raw.githubusercontent.com/LeonvdP/ha-cards/main/docs/images/hood.gif) |
 | **Awning** (zonnescherm) · [docs](docs/cards/awning-card.md)<br>![awning-card](https://raw.githubusercontent.com/LeonvdP/ha-cards/main/docs/images/awning.gif) | **Waste collection** (afvalkalender) · [docs](docs/cards/waste-card.md)<br>![waste-card](https://raw.githubusercontent.com/LeonvdP/ha-cards/main/docs/images/waste.gif) |
-| **Cat flap** (SureFlap) · [docs](docs/cards/petflap-card.md)<br>![petflap-card](https://raw.githubusercontent.com/LeonvdP/ha-cards/main/docs/images/petflap.gif) | **Light theme**<br>![washer-card light](https://raw.githubusercontent.com/LeonvdP/ha-cards/main/docs/images/washer.png) |
+| **Cat flap** (SureFlap) · [docs](docs/cards/petflap-card.md)<br>![petflap-card](https://raw.githubusercontent.com/LeonvdP/ha-cards/main/docs/images/petflap.gif) | **Oil radiator** (smart relay) · [docs](docs/cards/radiator-card.md)<br>![radiator-card](https://raw.githubusercontent.com/LeonvdP/ha-cards/main/docs/images/radiator.gif) |
+| **Light theme**<br>![washer-card light](https://raw.githubusercontent.com/LeonvdP/ha-cards/main/docs/images/washer.png) | |
 
 | Card | Works with |
 |---|---|
@@ -21,6 +22,7 @@ Animated, consistent Home Assistant dashboard cards for the appliances in your h
 | `custom:awning-card` | Open / stop / close scripts with an open/closed sensor, or a `cover` |
 | `custom:waste-card` | The [Afvalwijzer](https://github.com/xirixiz/homeassistant-afvalwijzer) integration (one date sensor per waste type), or any sensor holding a collection date |
 | `custom:petflap-card` | Sure Petcare (SureFlap pet / cat flap): the three lock entities, a presence sensor per pet, battery and connectivity |
+| `custom:radiator-card` | An electric / oil-filled radiator behind a smart relay (Shelly 1 / 1PM, smart plug, any `switch`), a setpoint helper (`input_number` / `number`), the room temperature, optionally the automation that regulates it and power / energy sensors |
 
 ## Install with HACS (recommended)
 1. **HACS → ⋮ → Custom repositories**, add this repository's URL, type **Dashboard**.

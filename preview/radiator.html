@@ -1,0 +1,70 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Radiator card preview</title>
+<style>
+body{margin:0;padding:24px;background:#111318;font-family:Roboto,system-ui,sans-serif;color:var(--primary-text-color);
+--primary-text-color:#e6e6e6;--secondary-text-color:#9aa0a6;--disabled-text-color:#6f757c;--card-background-color:#1c1f26;--primary-color:#03a9f4}
+body.light{background:#f2f3f5;--primary-text-color:#1c1c1c;--secondary-text-color:#6b6f75;--card-background-color:#fff}
+h1{font-size:18px;margin:0 0 4px} p{margin:0 0 14px;color:var(--secondary-text-color);font-size:13px;max-width:860px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:16px;max-width:860px;align-items:start}
+ha-card{display:block;background:var(--card-background-color);border-radius:12px;border:1px solid #2a2e36}
+body.light ha-card{border-color:#e3e5e8}
+.bar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap} .bar button{font:inherit;font-size:13px;padding:6px 12px;border-radius:8px;border:1px solid #444a;background:transparent;color:inherit;cursor:pointer}
+</style>
+<script src="icons.js"></script>
+<script src="_stubs.js"></script>
+<script src="../cards/radiator-card.js"></script>
+</head><body>
+<h1>Radiator card — live preview</h1>
+<p>A simulated oil radiator behind a Shelly relay, with a setpoint helper, the room temperature and an automation that switches the relay (on below setpoint − 0,4 °C, off from setpoint − 0,3 °C, like the real one). Left: Shelly 1 (no power measurement). Right: the same radiator with a Shelly 1PM (power + energy). Press the buttons on the cards, the − / + under them, or the buttons below.</p>
+<div class="bar"><button id="theme">Toggle light/dark</button><button id="lang">NL ↔ EN</button><button data-sim="cold">Kamer koud (18,9 °C)</button><button data-sim="warm">Kamer warm (20,1 °C)</button><button data-sim="cooling">Net uit (nawarmte)</button><button data-sim="thermo">1PM: thermostaat radiator uit (0 W)</button><button data-sim="offline">Relais offline aan/uit</button></div>
+<div class="grid" id="grid"></div>
+<script>
+const S=(state,attributes={},last_changed)=>({state,attributes,last_changed:last_changed||new Date().toISOString()});
+const ago=(min)=>new Date(Date.now()-min*60000).toISOString();
+const SW="switch.iot_esphome_shelly1_victor_switch",SP="input_number.oil_radiator_victor",T="sensor.iot_esphome_nspanel_victor_temperature",AU="automation.slaapkamer_victor_olieradiator_op_19_degc",P="sensor.shelly1pm_victor_power",E="sensor.shelly1pm_victor_energy";
+const states={
+ [SW]:S("off",{friendly_name:"iot-esphome-shelly1-victor Switch"},ago(95)),
+ [SP]:S("20.0",{min:10,max:30,step:0.1,mode:"box",friendly_name:"oil_radiator_victor"}),
+ [T]:S("19.9",{unit_of_measurement:"°C",device_class:"temperature"}),
+ [AU]:S("on",{friendly_name:"2 - Slaapkamer Victor - Olieradiator regeling"}),
+ [P]:S("0",{unit_of_measurement:"W",device_class:"power"}),
+ [E]:S("1.84",{unit_of_measurement:"kWh",device_class:"energy"}),
+};
+let lang="nl", thermo=false, offline=false;
+const set=(id,st,attr,lc)=>{const e=states[id];const changed=st!=null&&st!==e.state;states[id]=S(st??e.state,{...e.attributes,...(attr||{})},lc||(changed?new Date().toISOString():e.last_changed))};
+function power(){set(P,states[SW].state==="on"&&!thermo?"2012":"0")}
+// the "automation": same thresholds as the real one, without the time window and minimum on/off times
+function regulate(){
+ if(states[AU].state!=="on"||offline)return;
+ const t=Number(states[T].state),sp=Number(states[SP].state),on=states[SW].state==="on";
+ if(!on&&t<=sp-0.4)set(SW,"on"); else if(on&&t>=sp-0.3)set(SW,"off");
+ power();
+}
+let hass;
+function push(){hass={language:lang,locale:{language:lang},states:{...states},callService};document.querySelectorAll("radiator-card").forEach(c=>c.hass=hass)}
+function callService(d,s,data){
+ const id=data.entity_id;
+ setTimeout(()=>{
+  if(d==="switch")set(id,s==="turn_on"?"on":"off");
+  if(d==="automation"&&s==="turn_on")set(id,"on");
+  if(d==="automation"&&s==="turn_off")set(id,"off");
+  if(d==="automation"&&s==="trigger")regulate();
+  if(d==="input_number"&&s==="set_value"){set(id,String(data.value));regulate();}
+  power();push()},500);
+ return Promise.resolve();
+}
+function sim(k){
+ if(k==="cold"){set(T,"18.9");regulate();}
+ if(k==="warm"){set(T,"20.1");regulate();}
+ if(k==="cooling"){set(SW,"off",null,ago(6));power();}
+ if(k==="thermo"){thermo=!thermo;power();}
+ if(k==="offline"){offline=!offline;set(SW,offline?"unavailable":"off");power();}
+ push();
+}
+const base={name:"Olieradiator Victor",switch:SW,setpoint:SP,temperature:T,automation:AU};
+const a=document.createElement("radiator-card");a.setConfig(base);document.getElementById("grid").appendChild(a);
+const b=document.createElement("radiator-card");b.setConfig({...base,name:"Olieradiator (Shelly 1PM)",power:P,energy:E});document.getElementById("grid").appendChild(b);
+push();
+document.getElementById("theme").onclick=()=>document.body.classList.toggle("light");
+document.getElementById("lang").onclick=()=>{lang=lang==="nl"?"en":"nl";push()};
+document.querySelectorAll("[data-sim]").forEach(b=>b.onclick=()=>sim(b.dataset.sim));
+</script></body></html>
